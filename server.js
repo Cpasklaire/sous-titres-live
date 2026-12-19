@@ -48,7 +48,7 @@ const OVERLAY_PAGE = `<!doctype html><html lang="fr"><head><meta charset="utf-8"
 <style>
   /* Réglages faciles */
   @font-face{font-family:Grunge;src:url(https://cdn.jsdelivr.net/npm/@fontsource/anton/files/anton-latin-400-normal.woff2) format('woff2')}
-  :root{ --fs:clamp(28px,9vw,64px); --col:#111; --halo:#fff; }
+  :root{ --fs:clamp(24px,7.5vw,64px); --col:#111; --halo:#fff; }
   html,body{margin:0;height:100%;background:transparent;overflow:hidden}
   #wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
     align-items:center;padding:24px 5vw 40px;box-sizing:border-box;gap:6px}
