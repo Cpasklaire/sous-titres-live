@@ -47,16 +47,17 @@ const OVERLAY_PAGE = `<!doctype html><html lang="fr"><head><meta charset="utf-8"
 <title>Sous-titres — overlay</title>${FONT}
 <style>
   /* Réglages faciles */
-  :root{ --fs:64px; --col:#b46cff; --contour:#000; }
+  @font-face{font-family:Grunge;src:url(https://cdn.jsdelivr.net/npm/@fontsource/anton/files/anton-latin-400-normal.woff2) format('woff2')}
+  :root{ --fs:clamp(28px,9vw,64px); --col:#111; --halo:#fff; }
   html,body{margin:0;height:100%;background:transparent;overflow:hidden}
   #wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
-    align-items:center;padding:24px 40px 40px;box-sizing:border-box;gap:6px}
-  .l{font-family:Montserrat,sans-serif;font-weight:700;color:var(--col);text-align:center;
+    align-items:center;padding:24px 5vw 40px;box-sizing:border-box;gap:6px}
+  .l{font-family:Grunge,Impact,sans-serif;font-weight:400;color:var(--col);text-align:center;
+    text-transform:uppercase;letter-spacing:2px;
     line-height:1.15;max-width:100%;overflow-wrap:break-word;white-space:pre-wrap;
-    -webkit-text-stroke:6px var(--contour);paint-order:stroke fill;
-    text-shadow:3px 0 0 var(--contour),-3px 0 0 var(--contour),0 3px 0 var(--contour),0 -3px 0 var(--contour),
-      2px 2px 0 var(--contour),-2px -2px 0 var(--contour),2px -2px 0 var(--contour),-2px 2px 0 var(--contour),
-      0 4px 8px rgba(0,0,0,.6);transition:opacity .5s}
+    text-shadow:0 0 3px var(--halo),0 0 8px rgba(255,255,255,.5);transition:opacity .5s;
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.14 .35' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 21.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    -webkit-mask-size:300px 300px}
   .h{font-size:calc(var(--fs)*.7);opacity:.75}
   #cur{font-size:var(--fs);min-height:1px}
 </style></head><body>
